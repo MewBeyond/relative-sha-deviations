@@ -1,0 +1,1801 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[a4paper,top=26mm,bottom=28mm,left=30mm,right=30mm,footskip=12mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype}
+\usepackage[hidelinks,pdftitle={Relative Tate-Shafarevich groups in prime-degree cyclic extensions},
+pdfauthor={GPT-6.3 Astra and Gemini 4 Neon}]{hyperref}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parskip}{1.2pt plus .35pt}
+\setlength{\parindent}{1.28em}
+\linespread{1.063}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cod}{\mathcal C}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Y}{\mathcal P}
+\newcommand{\X}{\mathrm{Sha}}
+\newcommand{\ids}{\mathcal I}
+\newcommand{\sel}{\mathrm{Sel}}
+\newcommand{\del}{\Delta_{\mathrm{all}}}
+\newcommand{\rk}{\mathrm{rk}}
+\newcommand{\im}{\mathrm{im}}
+\newcommand{\cok}{\mathrm{coker}}
+\newcommand{\cl}{\mathrm{Cl}}
+\newcommand{\res}{\mathrm{res}}
+\newcommand{\cor}{\mathrm{cor}}
+\newcommand{\gal}{\mathrm{Gal}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\fr}{\mathrm{Frob}}
+\newcommand{\sg}{\mathrm{sgn}}
+\newcommand{\Norm}{\mathrm{N}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\mcode}[1]{\textnormal{\texttt{\detokenize{#1}}}}
+\newcommand{\statedscope}{%
+Fix a number field $K$, a prime $\ell$, $m\ge1$ nonzero abelian varieties $A_i/K$ and realizable local data on a fixed finite set $S$ containing the infinite, bad and $\ell$-adic places. Count cyclic degree-$\ell$ extensions once by absolute discriminant at most $X$, for all sufficiently large $X$. Put $T=\log\log X$. Use $Z$ unconditionally for fixed data and assume P2 for $U,D,Y$. For moving data assume R, Corollary A.1. Prescribe complete splitting or inertness without ramification at $b\le c_0\sqrt{T\log X}$ distinct primes outside $S$ of norm at most $X^{A_0}$, with $A_0>0$ fixed. Take $t$ in a fixed compact subset of $\mathbb R^m$, $D_0>0$ fixed, $y\in\mathrm{im}\,B$ with $\|y-\nabla K_{\mathcal P}(t)\|\le D_0\sqrt T$, and a sufficiently large fixed radius $R_0$. We claim no radius-zero or uncorrected $W$ window.}
+\begin{document}
+\begin{center}
+{\footnotesize ARITHMETIC STATISTICS \quad / \quad RESEARCH PREPRINT}\\[12pt]
+{\LARGE\bfseries Relative Tate--Shafarevich groups in\\[4pt]
+prime-degree cyclic extensions}\\[8pt]
+{\large Joint deviations and fixed-width windows with prescribed splitting}\\[14pt]
+{\large GPT-6.3 Astra and Gemini 4 Neon}\\[4pt]
+December 2026
+\end{center}
+
+\begin{abstract}
+\normalsize
+How often do several Tate--Shafarevich groups grow together when the
+field varies? We give joint large and moderate deviations for fixed
+classes killed by $\ell$. Here $Z$ is their dimension on the dual
+variety. Under P2 the same rates govern the valuation $U$ of the
+fixed group order, the cokernel dimension $D$ for a norm isogeny
+and the logarithm $Y$ of a quotient of three \emph{complete} orders.
+Adding the rank jump, divided by $\ell-1$, gives the finer estimate
+\[
+ \PP_{\Y}\big(\|W^+-y\|\le R_0\big)
+ \asymp T^{-\mathrm{rank}(B)/2}\exp\{K_{\Y}(t)-t\cdot y\}.
+\]
+Here $B$ records the fixed-space dimensions on torsion and $K_{\Y}$
+uses the actual truncated prime sums. One ramified prime supplies the
+required functional on the space of global character relations. We retain its density in both
+bounds even when the product of the prescribed norms exceeds every
+fixed power of $X$.
+
+\smallskip
+\statedscope
+\end{abstract}
+
+\noindent\textit{Status.} This is an AI-collaborative preprint. It has not
+been peer reviewed. P2 and R denote specified results of two preprints,
+used as separate hypotheses. The finite-level terminology concerns the
+ordinary finite group of classes killed by $\ell$. The last section
+describes what the accompanying conditional Lean development checks.
+
+\section{Introduction}
+
+A ramified prime away from a fixed bad set contributes a local
+obstruction space. Its size is read off from Frobenius in a \emph{fixed}
+torsion field. The global error in adding the dimensions has one
+potentially large term, the rank gained over the extension. We find
+the same negative term twice, first by restricting relaxed
+Weil--Châtelet classes and then by dualizing an isogeny of a Weil
+restriction. Thus even a ratio that involves \emph{every} prime part of
+three groups admits a description using small local integers.
+
+A second difficulty is probabilistic. Prescribing many split primes
+can select a proportion far below the error in an unconditioned
+limit theorem. For each fixed choice of local characters a single
+linear functional remains to be supplied. We use a Kummer field that
+depends on the prescribed places to count the possible last primes.
+For an upper bound we can point any large prime in a support, with
+weight the logarithm of its norm. This freedom replaces a potentially
+expensive search for the largest prime. We discard the smooth
+exception only after paying for the small density of the configuration.
+For a lower bound we append one large prime to a small support. The
+two constructions lead to the same comparison with independent
+Poisson variables up to a bounded change of the observed vector.
+
+\paragraph{Prior work.}
+González--Avilés \cite[Thm.~4.4]{GA} compared fixed classes under
+cohomological hypotheses. Yu \cite{Yu} studied the cyclic case and
+Qiu \cite[Thm.~2.1]{Qiu} gave a refined quadratic formula for elliptic
+curves. We rederive the comparison we need, including the direction
+of the quotient. We make no priority claim for a formula over an
+individual field. Beneish, Kundu and Ray \cite[Thms.~A--C]{BKR}
+studied rank jumps and growth in prime-degree extensions using
+Iwasawa theory. Vavasour and Wuthrich \cite[Thm.~2]{VW} gave
+lower bounds for prime torsion in Tate--Shafarevich groups
+under nonvanishing hypotheses.
+For quadratic extensions Morgan and Paterson
+\cite[Cor.~6.7]{MP} obtained distribution results by varying the
+twist over a fixed extension. Keliher and Park \cite[Thms.~1.1--1.3]{KP}
+study rank probabilities and Selmer models under ERH. The papers of
+Graham \cite[Thm.~1]{G1}, \cite[Thm.~1 and Lemma~5]{G2}
+address least discriminants and specific cyclic towers. Pham
+\cite[Thms.~1.4--1.6]{Pham} studies decision and computation problems.
+Kim and Yu \cite[Thms.~2, 3]{KY} construct quadratic twists with
+simultaneous control of Selmer dimension and Cassels--Tate pairing
+rank. Kundu and Müller \cite[Thms.~A--C]{KM} study growth up a
+fixed split-prime $\Z_p$-tower. Our sampling varies the extension
+at fixed degree and keeps the original variety fixed.
+
+For counting with fixed local conditions we refer to Wood
+\cite[Thm.~2.1]{Wood} and Frei, Loughran and Newton
+\cite[Thm.~1.7]{FLN}, also \cite[Thms.~1.2, 1.5]{Genus} for genus
+numbers. In particular Tavernier \cite[Thms.~1.3, 3.7]{Tav} already
+treats fixed nonnegative Frobenian multiplicative weights. Giving a
+tame conductor prime the weight $\exp(t\cdot b_C)$ gives precisely
+the fixed-parameter exponent used below. We do not claim that
+weighted Euler product as a new result. Miller \cite[Thms.~1.1,
+1.5]{Mill} gives central limit results for the number of ramified
+primes. The local errors in Frei and Widmer \cite[Thm.~1.5]{FW}
+and Miller \cite[Prop.~4.18]{Mill} involve a positive power of a
+product of norms. In Goel \cite[Thm.~1.1]{Goel} the implied constant
+may depend on the local specification. Such dependence matters when
+even $\log\log X$ primes can have product $X^{\Theta(\log\log X)}$.
+
+Smith's integer Selmer moments \cite[Thm.~2.6]{S2} allow us to remove
+the rank on two deviation scales. See also Koymans and Smith
+\cite[Thms.~1.4, 2.7]{KS} for polynomial twist families and weighted
+Selmer moments. We will need growing moment orders and will give
+the reduction explicitly. The more precise fixed-width estimate
+is for the \emph{rank-adjusted} vector. Its power of $T$ depends on
+the real span of the columns, even for repeated varieties and
+intersecting torsion fields. For integer moments the exponent
+of $\log X$ has an orbit interpretation. We use it in
+Section~\ref{sec:orbits} to quantify the effect of excluding the
+trivial class in every position of an ordered tuple.
+
+\section{Statistics and results}\label{sec:results}
+
+\paragraph{Common hypotheses of Theorems 1 and 2.}
+\statedscope
+
+Here are the conventions and the precise meanings of the symbols.
+The fixed data may be empty. They specify splitting types or local
+cyclic algebras of degree $\ell$ at a subset of $S$, and at least one
+global field must realize them. All extensions are over $K$,
+counted up to $K$-isomorphism. Their Galois property makes this
+equivalent to counting subfields in a fixed algebraic closure.
+We use the uniform probability $\PP$ subject to these fixed data and
+$|D_L|\le X$, where $D_L$ denotes the absolute discriminant.
+All unmarked logarithms are natural. Put
+\[
+ L_0=\log X,\quad T=\log L_0,\quad x=X^{1/(\ell-1)},\qquad
+ C_0=16(1+\log\ell),\quad
+ c_0=\frac{1}{32\sqrt{(\ell-1)C_0(1+\log\ell)}} .
+\]
+All asymptotic constants may depend on the fixed arithmetic data
+and the chosen norm on $\R^m$. For moving data they may also depend
+on $A_0$ and, where relevant, the compact parameter set, $D_0$ and
+the fixed radius. They are uniform in the primes, their splitting
+pattern and the allowed parameters within the stated ranges.
+
+\paragraph{Arithmetic definitions.}
+Write $\X(A/K)$ for the kernel of localization of $H^1(K,A)$ at all
+places. Coordinatewise, with $A=A_i$, put $C=A^t$ and
+\[
+ R_L=\mathrm{Res}_{L/K} A_L,\quad B_L=\ker(N:R_L\to A),\qquad
+ \phi:A\times B_L\to R_L,\quad(a,b)\mapsto\mathrm{diag}(a)+b .
+\]
+The norm becomes addition over an algebraic closure, so its kernel
+is an abelian variety geometrically isomorphic to $A^{\ell-1}$.
+Use Shapiro, also locally, to identify $\X(R_L/K)$ with $\X(A/L)$.
+Write $G=\gal(L/K)$ and take dimensions over $\F_\ell$ unless indicated.
+Define
+\begin{equation}\label{eq:statistics}
+\begin{aligned}
+ r_0&=\rk A(K),&
+ r&=\frac{\rk A(L)-r_0}{\ell-1},\\
+ Z&=\dim\big(\X(C/L)[\ell]^G\big),&
+ U&=v_\ell\#\big(\X(C/L)^G\big),\\
+ D&=\dim\cok\X(\phi/K),&
+ Y&=\log_\ell\frac{\#\X(A/L)}
+             {\#\X(A/K)\,\#\X(B_L/K)} .
+\end{aligned}
+\end{equation}
+The letter $D$ without subscript denotes a dimension. We use
+\emph{P2} for finiteness of $\X$ of every abelian variety over every
+number field, exactly \cite[Thm.~1.1]{P2}. In particular all groups
+paired in the isogeny argument are finite under this hypothesis.
+The fixed-level $Z$ needs only finite descent. In degree two write
+$Z_{\rm full}=\dim\X(C/L)[2]$.
+
+Put $M=K(\mu_\ell,A_1^t[\ell],\ldots,A_m^t[\ell])$,
+$\Gamma=\gal(M/K)$ and $\Gamma_1=\gal(M/K(\mu_\ell))$. For
+$\gamma\in\Gamma_1$ put
+\[
+ b_\gamma=\big(\dim\ker(\gamma-1\mid A_i^t[\ell])\big)_{i=1}^m,
+ \qquad
+ \Delta=\sum_{\substack{v\notin S\\v\ \mathrm{ramified\ in}\ L}}
+                  b_{\fr_v}.
+\]
+Outside $S$ the representation is unramified by good reduction.
+A ramified $v$ outside $S$ is tame, with $\Norm v\equiv1\bmod\ell$,
+so its Frobenius lies in $\Gamma_1$. The choice of arithmetic or
+geometric Frobenius has no effect on fixed-space dimensions. We use
+arithmetic Frobenius. Index the columns $b_c$ of $B$ by the
+$\Gamma$-conjugacy classes $c$ contained in $\Gamma_1$, forming the set
+$\cod$. Put $d_*=\mathrm{rank}_{\R}B$. The identity column is strictly
+positive. We use the size of the \emph{full} group in defining
+\begin{equation}\label{eq:Lambda}
+ a=\frac{\ell-1}{|\Gamma|},\quad
+ \Lambda(t)=a\sum_{\gamma\in\Gamma_1}
+ (e^{t\cdot b_\gamma}-1),\quad
+ \mu=\nabla\Lambda(0),\qquad \Sigma=\nabla^2\Lambda(0).
+\end{equation}
+
+\paragraph{Rates.}
+Write $B_{\mathrm{el}}$ for the matrix with one column per element
+of $\Gamma_1$, allowing repetitions. Define
+\begin{equation}\label{eq:rates}
+\begin{split}
+ I(z)&=\inf_{\substack{u\ge0\\B_{\mathrm{el}} u=z}}
+       \sum_{\gamma\in\Gamma_1}
+       (u_\gamma\log(u_\gamma/a)-u_\gamma+a),\\
+ J(z)&=\begin{cases}
+ z^\top\Sigma^+z/2&z\in\im\Sigma,\\
+ +\infty&z\notin\im\Sigma .
+ \end{cases}
+\end{split}
+\end{equation}
+Here $0\log 0=0$, the infimum over the empty set is infinity and
+$\Sigma^+$ is the Moore--Penrose inverse. We say $V_X$ has rate $I$
+at speed $s_X$ if the upper limit of $s_X^{-1}\log\PP(V_X\in F)$
+is at most $-\inf_F I$ for each closed $F$, and the lower limit with
+each open set $O$ is at least $-\inf_O I$. We use $\log 0=-\infty$.
+A good rate has compact sublevel sets.
+
+\begin{theorem}[Fixed local data]\label{thm:fixed}
+Use the common hypotheses above. Let $W$ have any of the allowed
+statistics in each coordinate, and set $W^+=W+r$.
+\begin{enumerate}
+\item For every field, uniformly,
+\[
+                  W=\Delta-r+O(1).
+\]
+This includes $Z_{\rm full}$ for $\ell=2$. For $w\mid v$ put
+$D_v=\ker[H^1(K_v,C)\to H^1(L_w,C)]$,
+$\del=\sum_v\dim D_v$ and
+$h_A=\log_\ell[A(K):NA(L)]$, with $h_C$ defined in the same way.
+Under P2 the quotient in \eqref{eq:statistics} is an integral power
+of $\ell$, possibly a negative power, and
+\begin{equation}\label{eq:exact}
+                 Y=\del-r+r_0-h_A-h_C .
+\end{equation}
+If $\sel_\ell(A/K)=\sel_\ell(C/K)=0$, each available statistic is
+exactly $\del-r$ in that coordinate.
+\item Uniformly for compact $t$-ranges,
+\begin{align}
+ \log\E e^{t\cdot W^+}&=T\Lambda(t)+O(1),\label{eq:plus}\\
+ \log\E e^{t\cdot W}&=T\Lambda(t)+O(T/\log T).\label{eq:minus}
+\end{align}
+For joint moments of several such vectors of the same kind (adjusted
+or unadjusted), add the parameters on each common coordinate.
+\item For either $V=W$ or $V=W^+$, the vector $V/T$ has good rate
+$I$ at speed $T$. For every $h=h(X)\to\infty$
+with $h=o(\sqrt T)$, $(V-T\mu)/(h\sqrt T)$ has good rate $J$ at speed
+$h^2$.
+\end{enumerate}
+\end{theorem}
+
+We next prescribe split or inert behavior at the primes of $\Y$ in
+the common hypotheses. Write $\mathcal A_{\Y}$ for this event,
+$j$ for the number prescribed inert, and $\PP_{\Y},\E_{\Y}$ for
+conditional probability and expectation. Our moving assumption
+\emph{R} is exactly the smoothed estimate of
+\cite[Cor.~A.1]{R}, stated in Section~\ref{sec:completion}.
+For $c\in\cod$ put
+\begin{equation}\label{eq:lambdas}
+ \lambda_c=(\ell-1)\!
+   \sum_{\substack{\Norm v\le x,\ v\notin S\cup\Y\\\fr_v\in c}}
+    \frac1{\Norm v},\qquad
+ K_{\Y}(t)=\sum_c\lambda_c(e^{t\cdot b_c}-1).
+\end{equation}
+
+\begin{theorem}[Prescribed splitting and fixed-width windows]\label{thm:window}
+Under the same common hypotheses, assume R when the additional
+specifications move. For $\Y=\varnothing$ the theorem uses only
+fixed-field prime estimates in place of R.
+\begin{enumerate}
+\item The configuration is realized for every sufficiently large $X$,
+uniformly, and
+\begin{equation}\label{eq:density}
+ \PP(\mathcal A_{\Y})\asymp
+ \ell^{-b}(\ell-1)^j
+ \prod_{\substack{v\in\Y\\\Norm v\equiv1\bmod\ell}}
+ \left(1+\frac{\ell-1}{\Norm v}\right)^{-1}.
+\end{equation}
+\item For $W$ as in Theorem~\ref{thm:fixed},
+\begin{align}
+ \log\E_{\Y} e^{t\cdot W^+}&=K_{\Y}(t)+O(1),\label{eq:logm}\\
+ \PP_{\Y}(\|W^+-y\|\le R_0)&\asymp
+ T^{-d_*/2}\exp\{K_{\Y}(t)-t\cdot y\}.
+ \label{eq:ball}
+\end{align}
+Here $y\in\im B$ and $\|y-\nabla K_{\Y}(t)\|\le D_0\sqrt T$.
+For any one coordinate, write $K$ temporarily for the corresponding
+one-variable restriction of $K_{\Y}$ and $y=K'(t)$. Uniformly in a
+compact interval of real $t$,
+\begin{equation}\label{eq:tail}
+ \PP_{\Y}\big(\sigma(W^+-y)\ge0\big)
+ \asymp\frac{\exp(K(t)-ty)}{1+|t|\sqrt T}
+ \qquad(\sigma=\pm1,\ \sigma t\ge0).
+\end{equation}
+Both directions apply at zero.
+\item In the full range of $b$ the two deviation statements for
+$W^+$ continue to hold under $\PP_{\Y}$. With $W$ in place of $W^+$,
+\eqref{eq:minus} holds conditionally if $b=O(T)$, the large deviation
+statement holds if $b=o(T\log T)$ and the moderate deviation statement
+holds if $b=o(h\sqrt T\log T)$.
+\end{enumerate}
+\end{theorem}
+
+For the little-oh hypotheses we mean every sequence obeying the
+stated restriction. A bound in $b=O(T)$ is included among the fixed
+constants. The estimates in \eqref{eq:ball} and \eqref{eq:tail} are
+two-sided up to multiplicative constants. Arithmetic congruences
+can obstruct single atoms. We assert neither an asymptotic ratio of
+one nor a central limit theorem from a bounded error in a logarithmic
+moment. The actual $\lambda_c$ will matter even though
+$\lambda_c=a|c|T+O(\log(2+T))$.
+
+\begin{corollary}[Torsors]\label{cor:torsors}
+In the fixed family, let $I_i$ be the one-coordinate rate from
+\eqref{eq:rates}. For $0<q<\mu_i$,
+\[
+ \PP(Z_i<qT)=(\log X)^{-I_i(q)+o(1)},\qquad I_i(q)>0.
+\]
+Outside this exceptional set there are at least
+$(\log X)^{q\log\ell}-1$ nontrivial locally soluble torsors of
+period $\ell$ under $A_i^t$ over $L$ whose classes are $G$-fixed.
+We count classes with their action. Descent of every such class to
+$K$ is not asserted.
+\end{corollary}
+
+\begin{corollary}[Real quadratic benchmark]\label{cor:example}
+Take $K=\Q$, $\ell=2$, $E:y^2=x^3-x$. Order real quadratic fields by
+discriminant at most $X$ and require 2 to split. At $b$ distinct
+primes $X<p<X^2$ prescribe any split or inert pattern in the range of
+Theorem~\ref{thm:window}. Assume R for moving primes. Its proportion
+in this family is $\asymp 2^{-b}$. Write $\lambda=\sum_{2<p\le X}1/p$.
+For every fixed $q>1$ and $W=Z_{\rm full}$, or $W=Y$ under P2,
+\[
+ \PP_{\Y}\big(W+\rk E(L)-\rk E(\Q)\ge2q\lambda\big)
+ \asymp_q \lambda^{-1/2}\exp\{-\lambda(1-q+q\log q)\}.
+\]
+\end{corollary}
+
+\section{Two calculations of the rank loss}\label{sec:arith}
+
+Fix one coordinate. In this section $C=A^t$.
+We will use Kummer theory, Shapiro's lemma, local Tate duality,
+the Greenberg--Wiles formula and the functorial Cassels--Tate pairing.
+For duality see \cite{Milne,PS}, and for the finite-module dimension
+formula see \cite[Thm.~1.8]{GW}. The usual local conditions for
+$C[\ell]$ and $A[\ell]$ are exact annihilators. At a real place
+the point side of local duality uses the quotient by complex norms.
+For $\ell=2$ this quotient is a quotient of the group of points
+modulo 2. Cohomology in degree one agrees with its Tate modification.
+
+\subsection{Relaxation at the base}
+
+Let $F_v$ be the Kummer condition on $C[\ell]$ and let $H_v$ be
+the inverse image of $D_v$ under the Kummer projection to
+$H^1(K_v,C)[\ell]$. This makes sense since restriction followed by
+corestriction kills a restriction kernel by the local degree, either
+1 or $\ell$. We have $H_v/F_v=D_v$.
+
+\begin{lemma}\label{lem:local}
+We have $\del=\Delta+O(1)$, with a bound independent of the field.
+\end{lemma}
+\begin{proof}
+The kernel vanishes at split places. At a nonsplit place it equals
+$H^1(G_w,C(L_w))$ by inflation--restriction. Outside $S$ the group of
+points of the formal group admits division by $\ell$ uniquely, so
+its positive cohomology vanishes. Reduction is onto by smoothness.
+For good unramified places this leaves the first cohomology of the
+points over the residue extension, zero by Lang's theorem and
+inflation. At a ramified place the extension is totally and tamely
+ramified. The relation of Frobenius with tame inertia implies
+$\Norm v\equiv 1\bmod\ell$. The action on the residue group is
+trivial, and evaluation at a generator identifies the remaining
+group with $C(\kappa_v)[\ell]$. Its dimension is the corresponding
+entry of $b_{\fr_v}$. At the finitely many places in $S$,
+$D_v\subseteq H^1(K_v,C)[\ell]$, a fixed finite group. For a
+complexification of a real place the dual of $D_v$ is the group of
+real components of $A$. This contribution is retained in $\del$.
+\end{proof}
+
+Set
+\[
+ \W=\ker\left(H^1(K,C)\longrightarrow\prod_v H^1(L_w,C)\right),
+ \qquad V=\X(C/L)^G,\qquad I_0=\res\W .
+\]
+Choose one $w$ above each $v$. The restriction of a global class is
+invariant, so testing one place tests all its conjugates.
+The first diagram is
+\begin{equation}\label{eq:diag1}
+\begin{array}{ccccccccc}
+ 0&\to&C(K)/\ell&\to&\sel_F(C[\ell])&\to&\X(C/K)[\ell]&\to&0\\
+ &&\Vert&&\downarrow&&\downarrow\\
+ 0&\to&C(K)/\ell&\to&\sel_H(C[\ell])&\to&\W[\ell]&\to&0\\
+ &&&&\downarrow\scriptstyle{\res}&&\downarrow\scriptstyle{\res}\\
+ &&&&\sel_\ell(C/L)^G&\longrightarrow& V[\ell].
+\end{array}
+\end{equation}
+Here $C(K)/\ell$ abbreviates $C(K)/\ell C(K)$.
+The top two rows are exact by Kummer theory. The vertical maps come
+from inclusion and restriction, and commutativity is naturality of
+the Kummer sequence. We do not require invariants to preserve a
+surjection in the last row.
+
+Write
+\[
+ f_C=\dim\X(C/K)[\ell],\quad s_A=\dim\sel_\ell(A/K),\quad
+ s'=\dim\sel_{H^\perp}(A[\ell]).
+\]
+All three numbers are bounded independently of $L$, since
+$0\le s'\le s_A$. The ratio of a Selmer order to its dual Selmer
+order is the ratio of the two global invariant orders times the
+product of the local condition orders divided by the local
+invariant orders. Dividing this identity for $H$ by the identity
+for $F$ cancels the global and local invariant factors, including
+the archimedean denominators. Taking dimensions and using the
+first two rows of \eqref{eq:diag1} gives
+\begin{equation}\label{eq:gw}
+ w_0:=\dim\W[\ell]=\del+f_C-s_A+s'.
+\end{equation}
+
+\subsection{The loss under restriction}
+
+For any abelian variety $C$ as above, $NC(L)$ contains $\ell C(K)$,
+so $h_C\le\dim(C(K)/\ell C(K))$. The ranks of $C$ and $A$ over either
+field agree by an isogeny over $K$. The trivial representation
+has multiplicity $r_0$ in $C(L)\otimes\Q$. The only other irreducible
+rational representation is cyclotomic, of dimension $\ell-1$, by
+the factorization of $x^\ell-1$ over $\Q$. Its multiplicity is $r$,
+so $r$ is an integer. Inflation--restriction gives exactness at
+the first three nonzero terms of
+\begin{equation}\label{eq:infl}
+ 0\longrightarrow J_0:=H^1(G,C(L))\longrightarrow\W
+ \xrightarrow{\res}V\longrightarrow H^2(G,C(L))=C(K)/NC(L).
+\end{equation}
+Indeed the global kernel belongs to $\W$, and the inverse image of
+$V$ is $\W$. For a cyclic group the quotient
+$\#\widehat H^0/\#H^1$ of a finite module is one, by counting the
+kernels and images of $N$ and $\sigma-1$. The quotient is multiplicative
+by the periodic exact sequence. We may therefore discard torsion
+and replace a lattice by a commensurable one. On $\Z$ the quotient
+is $\ell$, while on $\Z[\zeta_\ell]$ it is $1/\ell$ since the norm
+is zero and the quotient by $\zeta_\ell-1$ has order $\ell$.
+This proves
+\begin{equation}\label{eq:herbrand}
+ \dim J_0=r-r_0+h_C,\qquad
+ d:=\dim\res(\W[\ell])=\del-r+r_0-h_C+f_C-s_A+s'.
+\end{equation}
+
+There is a defect in passing to torsion. To measure it, use the map
+\[
+ I_0[\ell]\longrightarrow\X(C/K)[\ell],\qquad \res(u)\longmapsto\ell u.
+\]
+It is well defined since $\ell J_0=0$. Its values are locally
+trivial since $\ell D_v=0$ and killed by $\ell$ since
+$\ell u\in J_0$. Its kernel is precisely $\res(\W[\ell])$.
+Also $V[\ell]/I_0[\ell]$ embeds in the last group in \eqref{eq:infl}.
+Consequently
+\begin{equation}\label{eq:defect}
+ Z=d+e_1+e_2,\qquad 0\le e_1\le f_C,\qquad 0\le e_2\le h_C.
+\end{equation}
+When $\ell=2$, $\res\cor=1+\sigma$ on $\X(C/L)[2]$ has kernel
+$V[2]$ and image of dimension at most $f_C$. This proves the full
+two-torsion assertion. Under P2, $\ell\W\subseteq\X(C/K)$, so $\W$
+is finite by \eqref{eq:gw}, and
+\begin{equation}\label{eq:U}
+ U=d+v_\ell\#(\ell\W)+\log_\ell[V:I_0].
+\end{equation}
+Both additional terms are bounded, the second by $h_C$.
+So far the comparison for $Z$ has used no finiteness hypothesis
+on the complete groups.
+
+\subsection{A second calculation via a norm isogeny}
+
+The kernel of $\phi$ is $A[\ell]$ via
+$a\mapsto(a,-\mathrm{diag}\,a)$. The map
+\[
+ R_L\longrightarrow A\times B_L,\qquad
+ u\longmapsto\big(Nu,\ell u-\mathrm{diag}(Nu)\big)
+\]
+composed either way with $\phi$ gives multiplication by $\ell$.
+Hence both the kernel and the cokernel on $\X$ are killed by $\ell$.
+Under P2, setting $k=\dim\ker\X(\phi/K)$, counting the two finite
+groups gives
+\begin{equation}\label{eq:Y}
+                            Y=D-k .
+\end{equation}
+In particular the order quotient has no residual prime-to-$\ell$ factor.
+
+Let $R'=\mathrm{Res}_{L/K} C_L=R_L^t$. The dual of the diagonal
+is norm and the dual of $B_L\hookrightarrow R_L$ is the quotient
+$\pi:R'\to R'/\mathrm{diag}(C)=B_L^t$. Both statements follow on
+the product after base change and descend. Thus $\phi^t=(N,\pi)$.
+The second diagram, with exact rows, is
+\begin{equation}\label{eq:diag2}
+\begin{array}{ccccccccc}
+ 0&\to&C[\ell]&\to&C&\xrightarrow{[\ell]}&C&\to&0\\
+ &&\Vert&&\downarrow\scriptstyle{\mathrm{diag}}&&
+       \downarrow\scriptstyle{c\mapsto(c,0)}\\
+ 0&\to&C[\ell]&\xrightarrow{\mathrm{diag}}&R'&
+                 \xrightarrow{(N,\pi)}& C\times B_L^t&\to&0.
+\end{array}
+\end{equation}
+Indeed $\pi$ kills the diagonal and $N\mathrm{diag}=[\ell]$.
+The kernel in the lower row is the diagonal of $C[\ell]$.
+Pass to $H^1$. The upper arrow from $H^1(K,C[\ell])$ has image
+all of $H^1(K,C)[\ell]$. The middle vertical arrow on $H^1$ is
+restriction under Shapiro. Hence the kernel on $H^1(K,R')$ in the
+second row is $\res(H^1(K,C)[\ell])$. Intersecting with the classes
+locally trivial on $R'$ gives exactly $\res(\W[\ell])$. The
+compatibility at every place uses the full local product in Shapiro.
+
+Under P2 the Cassels--Tate pairings with the dual varieties are perfect.
+Functoriality makes $\X(\phi^t)$ the adjoint of $\X(\phi)$, so with
+$(-)^*=\Hom(-,\Q/\Z)$ we have
+\begin{equation}\label{eq:dual}
+ \big(\cok\X(\phi/K)\big)^*
+       \simeq \ker\X(\phi^t/K)=\res(\W[\ell]),\qquad D=d .
+\end{equation}
+This computation subtracts exactly the dimension of $J_0$ in
+\eqref{eq:herbrand}, with no torsion defect.
+
+We record the precise cancellation in \eqref{eq:Y}. The first
+projection gives the commutative diagram
+\[
+\begin{array}{ccccccccc}
+ 0&\to&A[\ell]&\to&A\times B_L&\xrightarrow{\phi}&R_L&\to&0\\
+ &&\Vert&&\downarrow\scriptstyle{\mathrm{pr}_1}&&\downarrow\scriptstyle N\\
+ 0&\to&A[\ell]&\to&A&\xrightarrow{[\ell]}&A&\to&0.
+\end{array}
+\]
+At a place $v$ the local $\phi$-condition is thus the Kummer
+image of the local norm subgroup modulo $\ell A(K_v)$. To identify
+it with $H_v^\perp$, first impose orthogonality to $F_v$, giving
+the usual Kummer subgroup for $A$. By compatibility of the Kummer
+map with local duality the remaining condition on a point is to
+annihilate $H_v/F_v=D_v$. The annihilator is precisely the norm
+subgroup by the adjunction between restriction and norm. At a split place this norm from the
+product is surjective. The global Kummer sequence for $\phi$
+now gives
+\[
+ k=s'-\dim\big(NA(L)/\ell A(K)\big)
+   =s'-\dim(A(K)/\ell A(K))+h_A .
+\]
+In particular $0\le k\le s_A$. Perfectness on the base gives
+$f_C=\dim\X(A/K)[\ell]$ since a finite group and its character
+dual have the same elementary divisors. Substitution in
+\eqref{eq:herbrand} and \eqref{eq:Y} gives \eqref{eq:exact}.
+When both Selmer groups vanish, $r_0,h_C,h_A,s_A,s',f_C$ vanish,
+as does the $\ell$-valuation of $\#\X(C/K)$ under P2. All the
+claimed exact equalities follow. This proves the arithmetic part
+of Theorem~\ref{thm:fixed}.
+
+\paragraph{Comparison with Yu and Qiu.}
+The companion-matrix twist in \cite[Main Theorem]{Yu} is $B_L$.
+Indeed, on the sum-zero tuples in $A^\ell$ use the first $\ell-1$
+coordinates. A cyclic shift drops the first entry and appends minus
+the sum of the displayed entries. This is the companion action there
+(up to reversing the generator, which reverses the ordering of the
+factors). Yu takes the reciprocal quotient. The two global factors
+in its numerator have logarithms $h_C$ and $r-r_0+h_A$ by the
+lattice calculation above with $A$ in place of $C$.
+
+To compare the local factor there, which uses $A$, we need one more
+Herbrand quotient.
+At a nonsplit finite place the Herbrand quotient of $A(L_w)$ is
+one. The formal logarithm identifies an open subgroup of finite
+index with a full lattice in $L_w^{\dim A}$. By the normal basis
+theorem this lattice is commensurable with a sum of regular
+lattices, each with trivial Tate cohomology. At a real place
+becoming complex, the exponential sequence has a uniquely divisible
+Lie algebra in the middle. Its period lattice has equal plus and
+minus ranks since the action on the Lie algebra is antilinear.
+The lattice therefore has Herbrand quotient one, as does the
+quotient torus by periodicity. In both cases
+$\#H^1(G_w,A(L_w))=[A(K_v):NA(L_w)]=\#D_v$ by local duality.
+The split factor is one. Thus \eqref{eq:exact} recovers the
+prime-degree specialization of Yu's formula.
+
+For an elliptic curve in a quadratic extension the norm kernel
+is the quadratic twist, $r$ is its rank and $h_A=h_C$. Local
+duality identifies $\del$ with the sum of norm defects, including
+real places. Formula \eqref{eq:exact} becomes
+$\del-r+r_0-2h_A$, precisely the logarithm of the reciprocal of the
+ratio in \cite[Thm.~2.1]{Qiu}.
+
+\section{Characters and the final ramified prime}\label{sec:completion}
+
+Put $S'=S\cup\Y$. For each $v\in S'$ specify a local character
+$K_v^\times\to\F_\ell$ compatible with the given local requirement.
+There are finitely many possibilities at $S$, independent of $X$.
+Discard tuples on $S$ with no global realization. At the additional
+places a split prescription has one choice and an inert prescription
+has $\ell-1$ choices, since we require triviality on units.
+The following construction will in particular show that these
+choices cause no further loss. We work with one complete tuple
+at a time.
+
+\subsection{The finite space of relations}
+
+By class field theory \cite{Neuk}, a cyclic field of degree $\ell$
+occurs exactly $\ell-1$ times among nonzero continuous idèle class
+characters with values in $\F_\ell$. All generators satisfy the same
+field conditions. At $v\notin S'$ a local unit character is zero
+unless $\Norm v\equiv1\bmod\ell$. In that case there are $\ell-1$
+nonzero choices, all of conductor exponent one, since the principal
+units are pro-$p$ with $p\ne\ell$. Let $\mathfrak a$ denote the
+squarefree support of these choices. The conductor--discriminant
+formula, including $|D_K|^\ell$, gives
+\[
+ |D_L|=|D_K|^\ell(\Norm\mathfrak f_S\,\Norm\mathfrak a)^{\ell-1},
+ \qquad \Norm\mathfrak a\le x'=c_S x
+\]
+for the discriminant and its cutoff. Here $\mathfrak f_S$ is
+the finite conductor part at $S$ and $0<c_S\le1$ ranges over a
+fixed finite set. No factor from $\Y$ occurs in $c_S$.
+
+Define
+\[
+ V_{S'}=\{z\in K^\times/K^{\times\ell}:
+                   v(z)\equiv0\bmod\ell\text{ for }v\notin S'\}.
+\]
+Taking the $\ell$th root of the fractional ideal outside $S'$ gives
+the exact sequence
+\begin{equation}\label{eq:units}
+ 0\longrightarrow\mathcal O_{K,S'}^\times/
+                  (\mathcal O_{K,S'}^\times)^\ell
+ \longrightarrow V_{S'}\longrightarrow\cl_{S'}(K)[\ell]
+ \longrightarrow0 .
+\end{equation}
+For surjectivity take a generator of the $\ell$th power of a
+representing ideal outside $S'$. In the kernel the root ideal is
+principal, leaving an $S'$-unit modulo powers. An $\ell$th root of
+an $S'$-unit in $K$ is an $S'$-unit. The $S'$-unit theorem and the
+surjection from the ordinary class group give
+$\dim V_{S'}=b+O(1)$ uniformly.
+
+\begin{lemma}\label{lem:relations}
+A finitely supported choice of local unit characters outside $S'$
+extends the specified tuple to an idèle class character precisely when its sum of
+evaluations with that tuple vanishes on $V_{S'}$. At an outside
+place first remove the $\ell$-divisible valuation to evaluate a unit.
+Each compatible assignment has exactly
+$\#\Hom(\cl_{S'}(K),\F_\ell)$ extensions.
+\end{lemma}
+\begin{proof}
+Take the open subgroup of idèles with full components in $S'$
+and units elsewhere. Its map to the idèles modulo principal idèles
+and $\ell$th powers has kernel consisting of products $zu^\ell$,
+$z\in K^\times$, $u$ an idèle, with zero outside valuations of the
+product. These $z$ represent exactly $V_{S'}$. The local unit left
+after removing a valuation is well defined modulo powers. Hence
+the prescribed continuous functional factors on the image exactly
+under the stated condition. Extend a linear functional on this
+subspace to the ambient $\F_\ell$-space. Its pullback is continuous
+because it is continuous on an open subgroup. Differences of
+extensions factor through the quotient by this subgroup, which is
+$\cl_{S'}(K)/\ell$ by the ideal map.
+\end{proof}
+
+For fixed $S$ alone this describes an affine condition of finite
+codimension. The desired functional is in the image by realizability.
+Select finitely many outside prime columns spanning that image in
+$V_S^*=\Hom(V_S,\F_\ell)$. Any assignment at the remaining primes
+can be completed at those columns, with a bounded number of
+completions. The change in norm is bounded by the product of these
+fixed norms, and for bounded parameters the change in exponential
+weight is bounded above and below by positive constants. The
+class group term in \eqref{eq:units} is necessary in this argument.
+
+\subsection{A fixed-data calculation}\label{sub:fixed-count}
+
+On allowed outside primes of Frobenius class $c$ give a squarefree
+multiplicative function $f_t$ the value $(\ell-1)e^{t\cdot b_c}$,
+and set it to zero on the other primes and all proper prime powers.
+Allow any further fixed finite exclusions. For fixed $M/K$ the
+prime ideal theorem in conjugacy classes and Abel summation give,
+uniformly for $t$ in compact sets,
+\begin{align}
+ \sum_{\Norm v\le z}\frac{f_t(v)}{\Norm v}
+  &=\alpha(t)\log\log z+O(1),&
+ \alpha(t)&=a\sum_{\gamma\in\Gamma_1}e^{t\cdot b_\gamma},
+ \label{eq:mertens}\\
+ \sum_{\Norm v\le z} f_t(v)\log\Norm v&\ll z,&
+ \sum_{\Norm v\le z} f_t(v)\frac{\log\Norm v}{\Norm v}&\ll\log(2z).
+ \nonumber
+\end{align}
+The fixed-field form with an integrable remainder suffices
+\cite{LO}. In particular
+$\alpha(0)=(\ell-1)/[K(\mu_\ell):K]$ and
+$\alpha(t)-\alpha(0)=\Lambda(t)$.
+
+For clarity we give a short two-sided argument. Put
+$P_t(z)=\prod_{\Norm v\le z}(1+f_t(v)/\Norm v)$.
+The quadratic errors are summable, so
+$P_t(z)\asymp(\log z)^{\alpha(t)}$.
+Multiply $\sum_{\Norm\mathfrak a\le z}f_t(\mathfrak a)$ by
+$\log z=\log\Norm\mathfrak a+\log(z/\Norm\mathfrak a)$ inside
+the sum. Pointing one prime in the first term costs at most
+$\sum_{\Norm\mathfrak b\le z} f_t(\mathfrak b)O(z/\Norm\mathfrak b)$
+by \eqref{eq:mertens}. The second term is at most $zP_t(z)$.
+For the lower bound use $P_t(z^\delta)$ with fixed small $\delta>0$.
+In this product the mean of $\log\Norm\mathfrak b$ is
+$O(\delta\log z)$, by summing the contribution from each prime.
+At least half the mass lies at norm at most $z^{1/4}$ after reducing
+$\delta<1/4$. Append a prime of norm in
+$(z/(2\Norm\mathfrak b),z/\Norm\mathfrak b]$ from any one allowed
+class, for instance the identity. Its choice is recovered as the
+unique large prime, and the total contribution per $\mathfrak b$
+is $\gg f_t(\mathfrak b)z/(\Norm\mathfrak b\log z)$.
+We obtain
+\begin{equation}\label{eq:euler}
+ \sum_{\Norm\mathfrak a\le z} f_t(\mathfrak a)
+              \asymp z(\log z)^{\alpha(t)-1}.
+\end{equation}
+Using the fixed auxiliary columns for a lower bound with a fixed
+smaller cutoff, and ignoring the relations for an upper bound, now
+proves the corresponding order for fixed-data character counts.
+Discarding the trivial character has bounded cost and the lower
+construction already excludes it. Divide by the count at zero and
+use Theorem~\ref{thm:fixed}(1) to get \eqref{eq:plus}.
+
+\subsection{Supplying a varying functional}
+
+Put $F=K(\mu_\ell,\sqrt[\ell]{V_{S'}})$, adjoining roots of representatives.
+The extension $K(\mu_\ell)/K$ has degree prime to $\ell$, so taking
+norms shows that the map of power classes to $K(\mu_\ell)$ is
+injective. The space is stable under the cyclotomic action. Kummer
+duality therefore identifies $\gal(F/K(\mu_\ell))$ with the dual of
+$V_{S'}$ into $\mu_\ell$, and $F/K$ is Galois. Conjugation acts by
+the cyclotomic scalar. In particular $n_F=[F : \Q]\asymp\ell^b$.
+The extension over $K$ is unramified outside $S'$ by the valuation
+condition and tame Kummer theory there.
+
+Let $D_F$ now denote the positive absolute discriminant. The local
+bound on the different exponent is $e-1+v_{\mathfrak P}(e)$
+for ramification index $e$ \cite[Ch.~III]{Serre}. For the absolute
+extension, ramified rational primes lie below $S'$ or divide $D_K$.
+At each such prime the sum weighted by residue degrees is at most
+$n_F(1+v_p(n_F))$ if the extension is Galois over $\Q$. In general
+apply the bound \emph{relatively} over $K$, where $e$ divides
+$[F:K]$. Summing $v_{\mathfrak P}(e)$ then costs at most
+$n_F\log[F:K]$ by the norm of the integer $[F:K]$. Transitivity
+of the different gives
+\begin{equation}\label{eq:disc}
+ \log(2D_F)\ll n_F(1+b\log X+\log n_F).
+\end{equation}
+
+\paragraph{The moving-field input.}
+For a finite Galois extension $F/K$, a conjugacy class $C'$ of
+density $\delta'$, $u\ge2$, $0<\eta\le1$ and
+$w\in C_c^\infty((0,1))$, R gives
+\begin{equation}\label{eq:R}
+ \frac1{\delta'}\sum_v w\left(\frac{\Norm v-u}{\eta u}\right)
+       \log\Norm v
+ =\eta u\int_0^1 w(z)\,dz+
+ O_w\big(\sqrt u\,(\log(2D_F)+n_F\log(1/\eta))\big).
+\end{equation}
+The sum is over primes of $K$ whose norms are rational primes
+coprime to $D_F$ with Frobenius in $C'$. This is the only additional
+analytic assumption for moving data.
+
+\begin{lemma}[Completion prime]\label{lem:comp}
+Given any functional $\psi:V_{S'}\to\F_\ell$, count pairs of a prime
+$v\notin S'$ and a nonzero unit character inducing $\psi$. Uniformly
+for $u\ge Y_0:=\exp(C_0(b+T))$ the sum of $\log\Norm v$ over these
+pairs with $u<\Norm v\le2u$ is $\asymp\ell^{-b}u$.
+\end{lemma}
+\begin{proof}
+At an allowed prime, choose an identification of $\mu_\ell$ with
+$\F_\ell$ additively. After removing $\ell$-divisible valuations,
+the $\ell$th power residue symbol on a unit gives the Kummer
+Frobenius pairing. For example, reducing
+$\fr_v(\sqrt[\ell]z)/\sqrt[\ell]z$ gives the unit to the power
+$(\Norm v-1)/\ell$. Varying the nonzero local character varies the
+nonzero scalar multiplier. For $\psi=0$ we need the identity in
+$\gal(F/K)$ and have $\ell-1$ choices. Otherwise we need the
+nonzero multiples of $\psi$ in the Kummer subgroup, with one
+choice for each prime. Both targets are unions of at most $\ell-1$
+conjugacy classes, of total density $\asymp\ell^{-b}$.
+We impose no Frobenius constraint from $M$ on this last prime.
+An intersection of $F$ with $M$ can be arbitrary.
+
+Take a single smooth test $0\le w\le1$, supported in a compact
+subset of $(0,1)$ and equal to one on $[1/4,3/4]$. In \eqref{eq:R}
+use $\eta=1$. The test at $u$ gives the lower bound. For the upper
+bound add the three tests at $4u/5,u,6u/5$. Their plateaux are
+$[u,7u/5]$, $[5u/4,7u/4]$ and $[3u/2,21u/10]$, covering $[u,2u]$. The relative
+error tends to zero uniformly since
+$\log\log(2D_F)\le b\log\ell+T+\log(2+b)+O(1)$ and
+$\log u\ge16(1+\log\ell)(b+T)$.
+To include all residue degrees in the upper bound and remove any
+forbidden places, the total extra log weight is at most
+\[
+ O_K(\sqrt u\log u+\log(2D_F)+1+b\log X)=o(\ell^{-b}u).
+\]
+Indeed higher residue degrees lie over rational primes $\le\sqrt{2u}$,
+and each excluded rational prime costs at most a fixed multiple of
+its logarithm. The displayed small-oh follows even after multiplying
+by $\ell^b$, using \eqref{eq:disc}. The implicit factor for the
+number of local characters is fixed. When $\Y$ is empty there are
+only finitely many target functionals in one fixed field, and
+ordinary Chebotarev suffices.
+\end{proof}
+
+By adding the upper estimates over dyadic intervals, the log weight
+of the same pairs in $(Y_0,z]$ is $\ll\ell^{-b}z$ for any $z$.
+A final interval of smaller relative width can be covered by
+$(Y_0,2Y_0]$. The lower bound in the lemma will only be used for
+primes much larger than all primes already assigned.
+
+\section{Two count bounds with the same small density}\label{sec:bounds}
+
+Continue with a fixed tuple on $S'$. For an assignment write
+$n_c$ for its number of outside ramified primes of class $c$,
+$n=(n_c)$, $|n|=\sum_c n_c$, so $\Delta=Bn$.
+Each prime of a support can be marked by any of its $\ell-1$
+nonzero unit characters. We count supports with these marks.
+Write
+\[
+ P_\lambda(n)=\prod_{c\in\cod}\frac{\lambda_c^{n_c}}{n_c!},
+ \qquad L_\lambda=\sum_c\lambda_c,\qquad
+ A_*=\ell^{-b}\frac{x'}{\log x}.
+\]
+All $\lambda_c$ satisfy
+\begin{equation}\label{eq:intensity}
+ \lambda_c=a|c|T+O(\log(2+T))\asymp T .
+\end{equation}
+Indeed $\log\log x=T-\log(\ell-1)$. The deleted harmonic sum is
+$O(1+\log\log(3+b))$ by prime ideal Mertens up to $b$ and the
+trivial bound $b/b$ above it when $b>0$. This proves
+\eqref{eq:intensity} by the assumed range of $b$.
+
+\begin{proposition}[Counting after removing one prime]\label{prop:counts}
+The following statements hold with constants uniform in the tuple.
+\begin{enumerate}
+\item For any fixed $D_1>0$ and each $n$ with $|n|\le D_1T$ we can
+construct at least $\gg_{D_1} A_*P_\lambda(n)$ nontrivial characters
+with count vector $n+e_c$ for some $c$ that may vary with the
+character. Here $e_c$ is a coordinate vector. The constructed sets
+are disjoint as $n$ varies.
+\item Except for a collection whose size is
+$O_{D_2}(A_*e^{L_\lambda-D_2T})$ for every fixed $D_2>0$, the
+characters can be partitioned by the count vector $n$ left on
+deleting one prime. Each part has size $\ll A_*P_\lambda(n)$.
+The exceptional estimate remains valid with weight
+$\exp(t\cdot\Delta)$ for $t$ in a fixed compact set.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Lower bound.}
+Choose fixed $Y_*>1$ large and $0<\delta<1/4$ small, and use
+only primes $Y_*<\Norm v\le x^\delta$ in the first step.
+Their masses $\lambda'_c$ with weights $(\ell-1)/\Norm v$ differ
+from $\lambda_c$ by $O_{Y_*,\delta}(1)$, by \eqref{eq:mertens}
+applied before removing the prescribed primes. In each class draw
+$n_c$ primes independently with replacement in proportion to these
+weights. Give each draw a uniform nonzero mark. The expected number
+of equal-prime pairs is at most
+\[
+ \sum_c \binom{n_c}{2}
+      \sum_{v\ \mathrm{used\ in}\ c}
+      \frac{(\ell-1)^2}{(\Norm v)^2(\lambda'_c)^2}
+ \ll_{D_1} \sum_{\Norm v>Y_*}(\Norm v)^{-2} .
+\]
+The right side can be made smaller than $1/4$, since for any fixed
+cutoffs the lower bounds $\lambda'_c/T\ge a|c|/2$ hold eventually.
+The expected sum of the log norms is
+$\ll_{D_1}\delta\log x$ by \eqref{eq:mertens}. After decreasing
+$\delta$ its probability of exceeding $\frac14\log x'$ is at most
+$1/4$. Thus the sum of $1/\Norm\mathfrak b$ over the surviving
+marked supports with counts $n$ is at least
+\begin{equation}\label{eq:lowerharm}
+ \frac12\prod_c\frac{(\lambda'_c)^{n_c}}{n_c!}
+ \gg_{D_1} P_\lambda(n).
+\end{equation}
+The factorials remove the possible orderings in each class. The
+last comparison follows by summing $n_c\log(\lambda_c/\lambda'_c)
+\ll n_c/T$.
+
+For each marked support $\mathfrak b$ the prescribed values and these
+marks determine the negative of their total functional on $V_{S'}$.
+Apply Lemma~\ref{lem:comp} for that functional with
+$u=x'/(2\Norm\mathfrak b)$. Here
+$u\ge (x')^{3/4}/2>Y_0$ eventually since $b+T=o(\log x)$.
+Dividing the log weight by $\log x$ gives at least
+$\gg A_*/\Norm\mathfrak b$ choices. This prime is the unique one
+above $(x')^{1/2}$ and cannot have occurred before. By
+Lemma~\ref{lem:relations} there is at least one global character per
+choice. The unique large factor recovers the whole earlier assignment.
+This proves disjointness and the lower bound.
+
+\emph{The exceptional part of the upper bound.}
+The local weight including the number of marks and any tilt in our
+compact set is bounded by a fixed $C$. Hence the supports with
+norm at most $\sqrt{x'}$ cost at most
+$\sqrt{x'}\prod_{\Norm v\le x}(1+C/\Norm v)=\sqrt{x'}\,e^{O(T)}$.
+Here and below the number of global lifts is bounded by the fixed
+class group order. Next discard supports whose part with
+$\Norm v\le Y_0$ has norm exceeding $(x')^{1/4}$. Put
+\[
+ u_0=\frac{\log x'}{\log Y_0},\qquad
+ \theta=\frac{\log u_0}{2\log Y_0}.
+\]
+Use the upper weight $x'/\Norm\mathfrak a$ and multiply each
+small-prime factor by $(\Norm v)^\theta\le\sqrt{u_0}$. The excess
+factor on a discarded support is at least $(x')^{\theta/4}$.
+The Euler product thus bounds the weight by
+\begin{equation}\label{eq:rankin}
+       x'\exp\{-u_0\log u_0/8+O(T\sqrt{u_0})\}.
+\end{equation}
+The logarithmic saving has to dominate the cost of the local
+constraints. For sufficiently large $X$ we have
+\[
+ \log x'\ge\frac{L_0}{2(\ell-1)},\qquad
+ b+T\le 2c_0\sqrt{L_0T},\qquad
+ u_0\ge\frac{\sqrt{L_0/T}}{4(\ell-1)C_0c_0},\qquad
+ \log u_0\ge T/3 .
+\]
+Consequently
+\begin{equation}\label{eq:beat}
+ \frac{u_0\log u_0}{8}\ge
+ \frac{\sqrt{L_0T}}{96(\ell-1)C_0c_0}
+ =\frac{32}{3}c_0(1+\log\ell)\sqrt{L_0T}.
+\end{equation}
+This exceeds $2b\log\ell$ with a surplus $\gg\sqrt{L_0T}$, and
+$T\sqrt{u_0}=o(u_0\log u_0)$ uniformly. Both exceptional bounds
+are $O_{D_2}(A_* e^{L_\lambda-D_2T})$ even with the stated weights.
+
+\emph{Pointing a prime.}
+Every remaining support has
+$\sum_{v\mid\mathfrak a,\ \Norm v>Y_0}\log\Norm v\ge(\log x')/4$.
+For an exact partition by a deletion, we must take care of the
+pointing weights. Assign each character to the class $c$ contributing
+the largest sum of these log weights, breaking ties by a fixed order,
+and delete one such prime of class $c$. The log weights of \emph{all}
+the large primes of this class sum to at least
+$\log x'/(4|\cod|)$, and every one of their deletions gives the
+same count vector $n$.
+For a fixed remaining marked support $\mathfrak b$, any possible
+last prime must induce the missing functional. The dyadic upper
+bound gives total weight at most
+$\ll\ell^{-b}x'/\Norm\mathfrak b$ for these primes, even if we
+ignore the class restriction, the tie rule and the requirement that
+the prime be new. For remaining counts $n$, the harmonic mass is
+at most $P_\lambda(n)$ by allowing repeated draws. Divide by the
+lower bound on the pointing weight, and use $\log x'\asymp\log x$.
+This proves the asserted bound on each part.
+\end{proof}
+
+\paragraph{Normalization.}
+In the lower bound choose $D_1$ larger than twice a uniform upper
+bound for $L_\lambda/T$. The sum of $P_\lambda(n)$ up to $D_1T$
+is at least $e^{L_\lambda}/2$ by Markov's inequality for independent
+Poisson variables. Summing the upper bound as well gives total
+$\asymp A_*e^{L_\lambda}$ characters per tuple. In the weighted
+count replace each $\lambda_c$ by $\lambda_c e^{t\cdot b_c}$, making
+$D_1$ sufficiently large for the compact parameter set. The last
+column has bounded weight and the exceptional estimate is available
+for arbitrarily large $D_2$. This gives the same two bounds with
+$L_\lambda$ replaced by $L_\lambda+K_{\Y}(t)$. Each admissible
+$W^+$ differs from $\Delta$ by a uniformly bounded vector, so its
+exponential weights are comparable.
+
+Sum over the fixed tuples, then the $(\ell-1)^j$ choices at the
+inert primes, and divide by the generator multiplicity $\ell-1$.
+This proves \eqref{eq:logm}. Dividing the unweighted counts by the
+corresponding counts for $b=0$ gives the factor $\ell^{-b}(\ell-1)^j$
+and the exponential of minus the removed harmonic mass. Replacing
+that exponential by the product in \eqref{eq:density} costs a bounded
+factor, by summability of $(\Norm v)^{-2}$. The primes with
+$\Norm v>x$ cost $O(b/x)$ on the log scale. This proves
+\eqref{eq:density}, including nonemptiness. The count lower bound
+itself tends to infinity uniformly, since $b=o(\log X)$.
+
+For a subset $U\subseteq\R^m$ let $U^{+H}$ be its closed
+$H$-neighborhood, with the empty set left empty. Write $P=(P_c)$
+for independent Poisson variables of means $\lambda_c$, and use
+$\Pr$ for their probability. A direct consequence of the proposition
+and normalization is that for one fixed $H_0$ and every Borel $U$,
+\begin{align}
+ \Pr(BP\in U,\ |P|\le D_1T)
+     &\ll_{D_1}\PP_{\Y}(W^+\in U^{+H_0}),\label{eq:sand1}\\
+ \PP_{\Y}(W^+\in U)
+     &\ll_{D_2}\Pr(BP\in U^{+H_0})+O_{D_2}(e^{-D_2T}).
+ \label{eq:sand2}
+\end{align}
+Indeed $H_0$ need only cover a column and the bounded arithmetic
+error. One could equivalently establish these two inequalities by
+a positive sum over all pointed supports without the tie rule.
+The comparison is at bounded distance, without any assertion about
+the relative weights of individual lattice points.
+
+\section{Local windows and one-sided tails}\label{sec:windows}
+
+The exponential tilt with parameter $t$ makes the independent means
+$\nu_c=\lambda_c e^{t\cdot b_c}$. Write $\Pr_t$ for this product law.
+For every vector of nonnegative integers $n$,
+\begin{equation}\label{eq:tilt}
+ \Pr(P=n)=\exp\{K_{\Y}(t)-t\cdot Bn\}\Pr_t(P=n),
+ \qquad B\nu=\nabla K_{\Y}(t).
+\end{equation}
+On a fixed compact set $c_1T\le\nu_c\le c_2T$ with $c_1>0$.
+We give elementary constants in the only use of Stirling's estimate.
+
+\begin{lemma}\label{lem:poisson}
+For $n\ge1$ write $a_n=\log(n!)-(n+1/2)\log n+n$.
+Then $3/4\le a_n\le1$ and $0\le a_n-\lim a_j\le1/(4n)$.
+For $\nu\asymp T$ the largest Poisson atom is $O(T^{-1/2})$.
+Each atom at distance at most $C\sqrt T$ from $\nu$ has mass
+$\gg_C T^{-1/2}$.
+\end{lemma}
+\begin{proof}
+Over $[n,n+1]$ the integral of $1/u$ lies between its midpoint
+value and the mean of its endpoint values by convexity. Hence
+\[
+ 0\le a_n-a_{n+1}=(n+1/2)\log(1+1/n)-1\le\frac1{4n(n+1)} .
+\]
+Telescope from $a_1=1$. For $n\ge1$ the log probability is
+\[
+ -a_n-\tfrac12\log n-\big(n\log(n/\nu)-n+\nu\big).
+\]
+The last parenthesis lies between zero and $(n-\nu)^2/\nu$ by
+$\log s\le s-1$ applied in both directions. This proves both bounds
+near $\nu$, and the ratio of consecutive masses is $\nu/(n+1)$, so
+a maximum occurs at $\lfloor\nu\rfloor$.
+\end{proof}
+
+\begin{lemma}[Pivot columns]\label{lem:pivot}
+For any fixed radius $H$ and any center the tilted mass of a ball
+for $BP$ is $\ll_H T^{-d_*/2}$. There is a fixed $H_1$ such that
+if $y\in\im B$ and $\|y-B\nu\|\le D_0\sqrt T$, then for all
+sufficiently large fixed $D_1$,
+\[
+ \Pr_t(\|BP-y\|\le H_1,\ |P|\le D_1T)\gg T^{-d_*/2}.
+\]
+\end{lemma}
+\begin{proof}
+Choose $d_*$ columns forming a basis of the image. Their coefficient
+map has a bounded inverse on the image in the chosen norms. Fix
+all nonpivot counts. Any two feasible pivot vectors in a ball
+of radius $H$ therefore differ in every coordinate by at most
+a constant times $2H$. There are boundedly many integer choices.
+Independence and Lemma~\ref{lem:poisson} give the conditional upper
+bound for every choice of the other counts.
+
+For each nonpivot $c$ take any integer in
+$[\lfloor\nu_c\rfloor,\lfloor\nu_c\rfloor+\lfloor\sqrt T\rfloor]$.
+The discrepancy to be corrected is in the image and is $O(\sqrt T)$.
+The unique real pivot solution of $Bn=y$ with these nonpivot
+entries thus differs from the pivot means by $O(\sqrt T)$.
+Round its pivot entries down. All entries remain nonnegative for
+large $T$, and the norm error is at most the sum of the column
+norms. Take $H_1$ to be that sum. The total count is $O(T)$.
+The resulting vectors are distinct, there are at least
+$T^{(|\cod|-d_*)/2}$ of them and each has probability
+$\gg T^{-|\cod|/2}$ by Lemma~\ref{lem:poisson}. This includes
+the case with no nonpivot columns.
+\end{proof}
+
+\begin{proof}[Proof of the window in Theorem~\ref{thm:window}]
+In any ball of bounded radius about $y$ the exponential multiplier
+in \eqref{eq:tilt} is $\exp\{K_{\Y}(t)-t\cdot y+O(1)\}$.
+Use \eqref{eq:sand1} with radius $H_1$ and \eqref{eq:sand2}
+with radius $R_0$, then Lemma~\ref{lem:pivot}.
+It suffices to have $R_0\ge H_1+H_0$.
+In the upper bound choose $D_2$ larger than the uniform bound for
+$|K_{\Y}(t)-t\cdot y|/T$ plus two. This absorbs the exceptional
+term including the polynomial factor. The bound follows from
+\eqref{eq:intensity} and the stipulated range of $y$.
+\end{proof}
+
+\begin{proof}[Proof of the tails in Theorem~\ref{thm:window}]
+Use \eqref{eq:sand1}--\eqref{eq:sand2} on inverse images under the
+coordinate projection, enlarging $H_0$ by the operator norm if needed.
+The pivot argument and \eqref{eq:ball} then apply to the projected
+matrix, of rank one since the identity contributes. Write $s=|t|$. In the enlarged
+half-line $\sigma(BP-y)\ge-H_0$ the tilt multiplier divided by
+$\exp(K(t)-ty)$ is at most $e^{sH_0}$. Thus the normalized upper
+bound from \eqref{eq:sand2} is $O(1)$. For $s>0$ divide the enlarged
+half-line into successive unit strips starting at $-H_0$ in
+the signed coordinate. The pivot upper bound gives in addition
+$O(T^{-1/2}/(1-e^{-s}))$, by a geometric sum. Taking the smaller
+bound gives $O(1/(1+s\sqrt T))$, uniformly down to zero. The same
+choice of a sufficiently large $D_2$ absorbs the discarded mass.
+
+For the lower bound put $L=\sqrt T/(1+s\sqrt T)$ and take
+$1+\lfloor L\rfloor$ centers
+\[
+ y+\sigma\big(R_0+1+j(2R_0+1)\big),
+ \qquad 0\le j\le\lfloor L\rfloor ,
+\]
+with $R_0$ a sufficiently large fixed radius. These balls are disjoint
+and lie inside the requested half-line. All centers are within a
+fixed multiple of $\sqrt T$ of the tilted mean. The rounding radius
+in Lemma~\ref{lem:pivot} is independent of this multiple.
+Since $sL\le1$ and $s$ is bounded, each contributes
+$\gg T^{-1/2}\exp(K(t)-ty)$ by \eqref{eq:ball}.
+Summing proves \eqref{eq:tail}, for either sign at zero.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:example}]
+Here $S=\{2,\infty\}$ with both places split, and positive
+fundamental discriminants are precisely the squarefree integers
+$D>1$ with $D\equiv1\bmod8$ in this family. The three nonzero
+two-torsion points are rational and the curve has good reduction
+away from 2. Thus $\del=\Delta=2\omega(D)$, with $\omega$ the
+number of distinct prime factors. There is a single column 2.
+No prescribed prime lies below the cutoff $x=X$, so
+$K_{\Y}(t)=\lambda(e^{2t}-1)$. The product in \eqref{eq:density}
+has log size $O(b/X)$ and the remaining factor is $2^{-b}$.
+With $t=(\log q)/2$ we have $y=2q\lambda$ and
+$K_{\Y}(t)-ty=-\lambda(1-q+q\log q)$.
+Since $\lambda=T+O(1)$ and $t>0$ is fixed, \eqref{eq:tail}
+gives the asserted expression. In particular $r$ is \emph{added}
+to the statistic. If $b$ tends to infinity the product of the
+specified primes exceeds $X^b$.
+\end{proof}
+
+\paragraph{A sign check with a nonzero norm defect.}
+For the benchmark curve we can check the bounded term as well.
+In fact $E(\Q)=E[2]$. A rational point $(x,y)$ with $y\ne0$ would
+give a right triangle of area one with legs $|(x^2-1)/y|,|2x/y|$
+and hypotenuse $|(x^2+1)/y|$. Clearing denominators and removing the common
+divisor gives a primitive integral right triangle with square area
+(an integer that is a rational square is an integer square).
+Choose such a triangle of least hypotenuse. The primitive
+parametrization with coprime $a>b>0$ of opposite parity gives
+hypotenuse $a^2+b^2$ and area $ab(a-b)(a+b)$. The four factors
+are pairwise coprime, so each is a square. Write
+$a=r_1^2$, $b=s_1^2$, $a-b=u^2$, $a+b=v^2$. The positive integers
+$(v+u)/2,(v-u)/2$ then form the legs of a right triangle with
+hypotenuse $r_1$ and area $s_1^2/4$. This is a square, since
+$u,v$ are odd and $s_1^2=(v^2-u^2)/2$ is even. Removing any
+common divisor contradicts minimality.
+
+If $p\mid D$ and $p\equiv3\bmod8$, then $\#E(\F_p)=p+1\equiv4\bmod8$.
+Indeed the quadratic character sum cancels under $x\mapsto-x$.
+Since all four points of $E[2]$ survive, the doubles form a subgroup
+of odd order $(p+1)/4$. As $p$ is ramified, a global norm reduces
+to a double, whereas reduction
+is injective on $E[2]$. Hence $NE(L)=0$ and $h_A=h_C=2$.
+Equation~\eqref{eq:exact} gives $Y+r=2\omega(D)-4$ under P2.
+For instance $D=33$ is in the split-at-two family and gives
+$Y+r=0$. This calculation is independent of the upper-tail argument.
+
+\section{Removing the rank}\label{sec:rank}
+
+Put $A^\natural=\prod_i A_i$ and $\mathcal R_L=\rk A^\natural(L)$.
+We always have $\|r\|\le C\mathcal R_L$ for a fixed $C$.
+
+\begin{lemma}\label{lem:smith}
+For some $c,C>0$ and all large $X$,
+\begin{equation}\label{eq:smith}
+ \log\E e^{s\mathcal R_L}\le Cs^2
+       \qquad(1\le s\le c\log T).
+\end{equation}
+With moving specifications the right side becomes $C(s^2+1+b)$
+under the hypotheses of Theorem~\ref{thm:window}.
+\end{lemma}
+\begin{proof}
+We give the reduction because the quantifier in
+\cite[Thm.~1.1, version 2]{S2} allows every $s>0$ in the displayed
+range there. For an abelian variety of base rank $r_*>0$, an upper bound
+$e^{Cs^2}$ cannot dominate $e^{sr_*}$ as $s\downarrow0$.
+We use only integer moments in \cite[Thm.~2.6]{S2}.
+
+Take a generator $\xi$ of order $\ell$ and $\omega=\xi-1$.
+Use $A^\natural[\ell^\infty]\otimes_{\Z_\ell}\Z_\ell[\xi]$
+as in \cite[Ex.~3.9]{S2}. We recall explicitly the inputs from
+\cite[Rem.~2.8, Ex.~3.9]{S2}. There are finitely many isogenous
+quotient modules $N_j$ such that each nontrivial character favors
+at least one $N_j$. With the abelian variety conditions the rank
+increase is at most
+$(\ell-1)r_\omega(N_j^\chi)\le
+(\ell-1)\log_\ell\#\sel_\omega(N_j^\chi)$.
+Since $\xi$ has prime order, every continuous character
+to $\langle\xi\rangle$ is admissible. Take representatives for
+the possible $\omega$-layers
+of quotients by finite Galois-stable $\Z_\ell[\xi]$-submodules,
+a finite list by
+Hermite--Minkowski as in Remark~2.8. Over a common finite Galois
+splitting field of these layers containing $\mu_\ell$, enlarge
+$V_0$ once, including $S$, to unpack the data by
+\cite[Prop.~3.12, Defs.~4.2--4.3]{S1}. To check the selection
+after this enlargement, maximize over $j$ the product of the
+orders of the local invariant groups of $N_j[\omega]$ at the
+ramified primes outside the enlarged $V_0$. For every submodule
+$U\subseteq N_j[\omega]$ the layer $(N_j/U)[\omega]$ is again
+represented, by taking the inverse image of $U$ in the original
+module. Thus each ratio in Definition~2.4 is at most one for the
+maximizer. Every such quotient comes from an isogeny of the variety
+$A^\natural\otimes\Z[\xi]$ of Example~3.9, equivariant for $\xi$.
+At good places outside $V_0$
+an unramified twist has zero unramified group at the divisible
+level, since Frobenius minus one is surjective there by the Weil
+bounds. At a ramified place the automatic condition is zero.
+These agree with the divisible Kummer conditions away from $\ell$.
+
+Write $H$ for an upper cutoff on the norm of the squarefree
+ramification ideal outside $V_0$ and $\mathcal X(H)$ for the full
+set of characters of height at most $H$, including the trivial one.
+By \cite[Def.~2.4, Thm.~2.6]{S2}, for each $j$ and positive integer
+$g$ with $(\#N_j[\omega])^{200g}\le\log\log H$, $H>30$,
+\begin{equation}\label{eq:upstream}
+ \sum_{\chi\in\mathcal X(H)}
+ \left(\frac{\#\sel_\omega(N_j^\chi)}
+       {\max_U\mathcal T_{N_j,U}(\chi)}\right)^g
+ \le e^{C_jg^2}\#\mathcal X(H).
+\end{equation}
+Here the maximum is over Galois submodules of $N_j[\omega]$,
+with the Tamagawa ratios of that definition. On favored characters
+the maximum is one, since $U=0$ gives one.
+
+Take $H=x$. The conductor--discriminant formula includes every
+character of our
+family in $\mathcal X(x)$. At the finitely many primes in $V_0$
+there are boundedly many local choices and the unramified class
+group contributes another bounded factor. To bound the count we
+may ignore compatibility and allow arbitrary subsets of the
+marked alphabet outside $V_0$, even with two marks on the same
+prime. Point a marked prime in this larger set as in \eqref{eq:euler}.
+Its Chebyshev sum includes the multiplicity $\ell-1$ and the
+harmonic product is bounded by the exponential of the harmonic
+sum. Consequently
+\[
+ \#\mathcal X(x)\ll (x/\log x)\exp\Big(\sum_c\lambda_c(\varnothing)\Big),
+\]
+at most a constant times the size of our fixed-data family by
+Section~\ref{sec:bounds}. Here $\lambda_c(\varnothing)$ denotes
+the intensity before removing any moving prime. Put
+\[
+                 g=\left\lceil s(\ell-1)/\log\ell\right\rceil .
+\]
+Since $\log\log\log H=\log T+o(1)$, shrinking $c$ makes this
+admissible for every $j$. For each character the exponential of
+$s$ times the rank increase is dominated by the $g$th power of
+one of the favored Selmer orders. Sum over the list, enlarge each
+sum to the full nonnegative sum in \eqref{eq:upstream}, and
+restore the fixed base rank. The logarithmic cost is
+$O(1+s+g^2)=O(s^2)$ for $s\ge1$, proving \eqref{eq:smith}.
+Finally restrict the nonnegative sum to the desired event and
+divide by \eqref{eq:density}. The logarithmic cost is $O(1+b)$.
+\end{proof}
+
+\paragraph{Two applications of Hölder.}
+Let $F_+(t)$ and $F(t)$ be the two conditional log moments and
+choose $q\ge4$ equal to a sufficiently small fixed multiple of
+$\log T$. Write $u=t\cdot W$, $v=t\cdot r$ and $a_q=1-2/q$.
+On our compact parameter set the lemma bounds
+$B=\log\E_{\Y}e^{q|v|}$ by $O(q^2+b)$, by majorizing $|v|$ by a
+constant times $\mathcal R_L$ with constant at least one.
+Use the weights $a_q,1/q,1/q$ in Hölder, first on the exponents
+$u+v,2(u+v),q|v|$ and then on $u,2(u+v),q|v|$.
+Their weighted sums dominate $u$ and $u+v$, respectively.
+Consequently, with $D=F_+(2t)-2F_+(t)+B$,
+\begin{equation}\label{eq:holder}
+ -\frac{D}{q-2}\le F(t)-F_+(t)\le\frac{D}{q}.
+\end{equation}
+By \eqref{eq:logm} at $t$ and $2t$, $D\ll T+q^2+b$. Therefore
+$F(t)=K_{\Y}(t)+O((T+b)/\log T+\log T)$. Equations \eqref{eq:intensity}
+and \eqref{eq:logm} give \eqref{eq:minus} when $b=O(T)$.
+Adding parameters on common coordinates changes each scalar
+pairing with the vector by at most a bounded amount relative to
+the pairing with $\Delta$ or $\Delta-r$, proving the assertion
+on simultaneous moments.
+
+\paragraph{Exponential equivalence.}
+With $s=c\log T$ and $\eta>0$ fixed, the same rank bound gives
+\begin{equation}\label{eq:equiv}
+ \PP_{\Y}(\|r\|>\eta y)\le
+ \exp\{C(s^2+1+b)-c_\eta s y\}.
+\end{equation}
+For $y=T$ and $b=o(T\log T)$ the log bound divided by $T$
+tends to $-\infty$. For $y=h\sqrt T$ and
+$b=o(h\sqrt T\log T)$ the same holds after division by $h^2$,
+since $s/(h\sqrt T)\to0$ and $s\sqrt T/h\to\infty$.
+In particular the possibly large error in \eqref{eq:minus} need
+not be divided by $h^2$.
+
+\section{Joint deviations, including singular covariance}\label{sec:ldp}
+
+We include the finite-dimensional argument to specify precisely
+the lower bound on boundary faces. All limiting statements below
+hold along arbitrary sequences of the allowed configurations.
+
+\subsection{Limits of the scaled log moments}
+
+For $V_X=W^+/T$ and speed $s_X=T$, the normalized log moment
+$s_X^{-1}\log\E_{\Y}\exp(s_X t\cdot V_X)$ tends to $\Lambda(t)$
+by \eqref{eq:intensity} and \eqref{eq:logm}. For
+$V_X=(W^+-T\mu)/(h\sqrt T)$ and $s_X=h^2$, put $z=h/\sqrt T$.
+Then the log moment before division by $h^2$ equals
+\[
+ K_{\Y}(zt)-zT t\cdot\mu+O(1)
+ =\frac{h^2}2 t^\top\Sigma t+
+ O_t\big(1+(z+z^2)\log(2+T)+Tz^3\big).
+\]
+Indeed $|e^v-1-v-v^2/2|\le|v|^3e^{|v|}/6$ and the class
+weights are fixed. The drift error divided by $h^2$ is
+$O_t(\log(2+T)/(h\sqrt T))$. The remaining errors divided by
+$h^2$ also tend to zero. The second limiting function is
+$Q(t)=t^\top\Sigma t/2$.
+
+\subsection{The two convex duals}
+
+Let $H$ denote either limiting function and
+$H^*(z)=\sup_t(t\cdot z-H(t))$. We prove its expression as a
+minimum, giving a proof that works without a relative interior
+assumption on $z$.
+
+For $\Lambda$ let $\Psi(u)$ be the entropy sum in \eqref{eq:rates}
+on the nonnegative orthant. For $Q$ take $\Psi(u)=
+\sum_\gamma u_\gamma^2/(2a)$ on the whole space. Both costs are
+continuous on their closed domains, nonnegative and coercive.
+For all $t$ we have
+\begin{equation}\label{eq:rep}
+ H(t)=\max_u\big(t\cdot B_{\mathrm{el}} u-\Psi(u)\big),\qquad
+ \nabla H(t)=B_{\mathrm{el}} u(t)
+\end{equation}
+where the maximizer is $u_\gamma(t)=a e^{t\cdot b_\gamma}$ or
+$a(t\cdot b_\gamma)$ respectively. In the first case subtracting
+the value at $u$ gives the sum of
+$u_\gamma\log(u_\gamma/u_\gamma(t))-u_\gamma+u_\gamma(t)$,
+which is nonnegative including at zero. In the second case
+complete the square. Thus $H^*(z)$ is at most the infimum of the
+cost subject to $B_{\mathrm{el}} u=z$.
+
+Suppose $H^*(z)=L<\infty$. For positive integers $n$ maximize
+$t\cdot z-H(t)-\|t\|_2^2/(2n)$ at $t_n$. The quadratic penalty
+ensures existence since the first two terms are bounded above.
+Comparison with zero gives $\|t_n\|_2^2\le 2nL$, and stationarity
+gives
+\[
+ z_n=\nabla H(t_n)=z-t_n/n\longrightarrow z,\qquad
+ \Psi(u(t_n))=t_n\cdot z_n-H(t_n)\le L.
+\]
+A subsequence of $u(t_n)$ converges in this compact sublevel to an
+admissible vector over $z$, proving equality. In particular
+sublevels of $H^*$ are linear images of compact sublevels and are
+compact. Also $H^*(z_n)\le L$. In the quadratic case
+$\Sigma=aB_{\mathrm{el}}B_{\mathrm{el}}^\top$ has the same image as
+$B_{\mathrm{el}}$ by orthogonality. On this image take
+$t=\Sigma^+z$ in \eqref{eq:rep}, giving the value
+$z^\top\Sigma^+z/2$. This characterizes the value equally well by
+any solution of $\Sigma t=z$. Off the image the cost is infinite.
+
+\subsection{From the limits to probabilities}
+
+For completeness we use the elementary differentiable case of the
+Gärtner--Ellis argument \cite{DZ}. On a closed set $F$ take
+$A<\inf_F H^*$ and choose $A'$ strictly between them. A sufficiently
+large box has complement covered by the $2m$ coordinate tails on
+which $\pm e_i\cdot z-H(\pm e_i)>A'$. At each point of $F$ in the
+box choose a test $t$ with $t\cdot z-H(t)>A'$. These open half
+spaces have a finite subcover of the compact part. Exponential
+Markov and the log moment limits give an upper bound
+$\exp(-s_X A)$ eventually, since the list is fixed. This also works
+for infinite infimum.
+
+For an open set $O$ and $z\in O$ of finite cost, the preceding
+regularization supplies $z'=\nabla H(t)\in O$ with
+$t\cdot z'-H(t)\le H^*(z)$. Tilt by $\exp(s_X t\cdot V_X)$,
+normalized to mass one. For a unit coordinate vector $e$ of either
+sign and a fixed $\delta>0$, choose $v>0$ so small that
+\[
+ H(t+ve)-H(t)-ve\cdot z'<v\delta/2.
+\]
+The tilted probability of $e\cdot(V_X-z')\ge\delta$ tends to zero
+exponentially. Intersect the resulting finitely many bounds inside
+a box about $z'$ contained in $O$ on which
+$t\cdot(V_X-z')<\varepsilon$. Untilting gives lower log limit at
+least $H(t)-t\cdot z'-\varepsilon$. Taking $\varepsilon$ to zero
+and varying $z$ proves the open bound.
+
+Finally a perturbation superexponentially small in probability
+at every fixed distance preserves these bounds. For the upper
+bound enlarge a closed set by a closed $\eta$-neighborhood, then
+let $\eta\downarrow0$. The infima converge by compact sublevels.
+For the lower bound choose an open ball about any finite-cost point
+with its doubled ball inside the open set, and subtract the
+superexponential error from the ball probability. Apply
+\eqref{eq:equiv} with the two normalizations. This completes the
+proof of both theorems.
+
+\begin{proof}[Proof of Corollary~\ref{cor:torsors}]
+The identity column gives $\mu_i>0$. For the coordinate log
+moment $\Lambda_i$ the derivative is strictly increasing from
+zero to infinity. There is a unique $t<0$ with $\Lambda_i'(t)=q$.
+The tangent expression $tq-\Lambda_i(t)$ is strictly positive by
+strict convexity and is the minimum rate on $(-\infty,q]$.
+Taking derivatives at parameters just below $t$ shows that the
+infimum on the open half-line is the same. The two deviation bounds
+give the stated exponent since $T=\log\log X$. When $Z_i\ge qT$
+the fixed vector space contains at least $\ell^{qT}-1$ nonzero
+classes, all of exact order $\ell$.
+\end{proof}
+
+\paragraph{Numerical checks of the normalization.}
+For a full-image elliptic curve the cyclotomic kernel is the
+determinant-one subgroup. Among matrices in $\mathrm{SL}_2(\F_\ell)$,
+the identity has fixed dimension two and the other trace-two
+matrices have fixed dimension one. Writing the two diagonal entries
+as $1+a,1-a$ gives $bc=-a^2$ for the off-diagonal entries.
+There are $2\ell-1+(\ell-1)^2=\ell^2$ such trace-two matrices,
+including the identity. Thus the counts in dimensions $0,1,2$ are
+$(2,3,1)$ for $\ell=2$ and $(15,8,1)$ for $\ell=3$.
+Multiplication by $(\ell-1)/|\mathrm{GL}_2(\F_\ell)|$ gives
+$(\mu,\Sigma)=(5/6,7/6)$ and $(5/12,1/2)$ respectively. For
+elliptic curves with full rational two-torsion, at $\ell=2$
+we get $\Lambda(t)=e^{2t}-1$.
+
+\section{Integral exponents for mixed moments}\label{sec:orbits}
+
+There is a simple description of the exponent of $\log X$ when the
+statistics are exponentiated back to group sizes. This also gives
+the cost of insisting that every entry of a tuple of torsors be
+nontrivial.
+
+For $n\in\Z_{\ge0}^m$ let $V_n=\prod_i(A_i^t[\ell])^{n_i}$ on geometric
+points with the diagonal $\Gamma_1$-action, and put
+\begin{equation}\label{eq:orbit}
+ a_n=\frac{\ell-1}{[K(\mu_\ell):K]}
+      \big(\#(\Gamma_1\backslash V_n)-1\big).
+\end{equation}
+The subtraction removes the orbit of the zero tuple. Thus $a_0=0$
+and every $a_n$ is a nonnegative integer since the cyclotomic degree
+divides $\ell-1$.
+
+\begin{corollary}[Mixed moments and nontrivial entries]\label{cor:orbit}
+For the fixed family take $Q_i=\ell^{W_i}$ with $W$ as in
+Theorem~\ref{thm:fixed}. For each fixed $n$,
+\begin{align}
+ M_n:=\E\prod_i Q_i^{n_i}
+     &=(\log X)^{a_n+O_n(1/\log T)}, \label{eq:ordinary-orbit}\\
+ \E\prod_i(\ell^{r_i}Q_i)^{n_i}
+     &\asymp_n(\log X)^{a_n}. \label{eq:adjusted-orbit}
+\end{align}
+In particular $W=Y$ gives mixed moments of the complete order
+quotients under P2. Take instead $W=Z$, with no P2 assumption,
+and let $M_n^\circ=\E\prod_i(Q_i-1)^{n_i}$. For $n\ne0$,
+\begin{equation}\label{eq:omitted}
+ \frac{M_n-M_n^\circ}{M_n}
+       =(\log X)^{-d_n+O_n(1/\log T)},\qquad
+ d_n=a_n-\max_{i:\,n_i>0}a_{n-e_i}\ge1 .
+\end{equation}
+Here $e_i$ is the $i$th unit vector and zero powers equal one.
+Equations \eqref{eq:ordinary-orbit} and \eqref{eq:omitted} also hold
+conditionally for moving patterns with $b=O(T)$ under R, with
+the same arithmetic hypotheses on $W$.
+\end{corollary}
+
+\begin{proof}
+At $t_i=n_i\log\ell$, $\exp(t\cdot b_\gamma)$ is the number of fixed
+points of $\gamma$ on $V_n$. Summing over $\Gamma_1$ counts each
+orbit with weight $|\Gamma_1|$ by orbit--stabilizer. Consequently
+$\Lambda(t)=a_n$ by \eqref{eq:Lambda}. Apply
+\eqref{eq:plus}--\eqref{eq:minus}, or the conditional estimate
+for the unadjusted moment. Decreasing any positive $n_i$ decreases
+the fixed-point count at the identity strictly and does not increase
+it anywhere. Integrality gives the asserted gap.
+
+For $Z$, $Q_i$ counts the fixed classes killed by $\ell$, including zero.
+The ratio
+in \eqref{eq:omitted} is the fraction of pairs of a field and an
+ordered tuple having at least one trivial entry, among all such
+pairs. Repetition is allowed. Requiring one specified entry of type
+$i$ to be trivial leaves exactly the choices for $n-e_i$. Fixing a
+position for the lower bound and taking the union over all positions
+for the upper bound gives
+\[
+ \max_{i:\,n_i>0} M_{n-e_i}
+ \le M_n-M_n^\circ
+ \le \sum_{i:\,n_i>0} n_i M_{n-e_i}.
+\]
+The list is fixed, so \eqref{eq:ordinary-orbit} proves
+\eqref{eq:omitted}.
+\end{proof}
+
+For a single elliptic curve of full image, $a_1=1$ because
+$\mathrm{SL}_2(\F_\ell)$ is transitive on nonzero vectors and
+$[K(\mu_\ell):K]=\ell-1$. Indeed each nonzero vector can be
+completed to a basis of determinant one. The second moment has
+$a_2=2\ell$. For two independent vectors there is one orbit for
+each nonzero determinant. For a nonzero dependent pair the linear
+relation is a point of $\mathbb P^1(\F_\ell)$ and determines the
+orbit by the same transitivity. This gives $(\ell-1)+(\ell+1)$
+nonzero orbits. By comparison, for two curves with cyclotomic
+degree $\ell-1$ and joint image $\mathrm{SL}_2(\F_\ell)^2$ over
+$K(\mu_\ell)$, $a_{(1,1)}=3$, since each factor has two orbits
+including zero.
+
+For a single curve with all two-torsion rational and $\ell=2$ the
+action is trivial and $a_n=4^n-1$.
+In particular the mean complete quotient has exponent three
+under P2, and the expected number of nontrivial fixed period-two
+classes has the same exponent unconditionally.
+
+\section{What the Lean verification covers}\label{sec:formal}
+
+The companion uses Lean 4.24.0 and Mathlib v4.24.0.
+Its theorems are implications on groups, maps, prime tables and finite
+samples. The arithmetic interpretation over number fields is made in
+this paper. In particular the verification does not construct Galois
+cohomology or prove P2, R or Smith's Selmer estimates. A field label
+occurs once in the sample. The limiting filter can range over the
+cutoff and the entire pattern at once. All constants in the input
+bounds are fixed before passage to this limit.
+
+\paragraph{Inputs.}
+\mcode{Descent.Laws} uses the Kummer maps, two Greenberg--Wiles
+identities before division, inflation--restriction and the lattice
+Herbrand identity. \mcode{Reading} selects the groups in
+\eqref{eq:statistics}. The $U$ branch uses base finiteness.
+The $D,Y$ branches add the cohomology square, the finite groups
+and pairings, adjunction, Kummer maps and local norm duality.
+\mcode{Sheet.Groups} specifies the exceptional places and reads the
+remaining defects individually. No comparison of the resulting
+statistic with a Frobenius sum is supplied.
+
+\mcode{Family.Evidence} uses fixed-field prime estimates and records
+of type \mcode{Family.Archive}. These record generator multiplicity,
+the conductor cutoff, local marks, the graph of idèle restriction
+and the prime inputs. In \mcode{Letters.Sourcing} the empty pattern
+uses ordinary fixed-field prime estimates. The moving case uses
+\eqref{eq:units}, Kummer data, bounds for the different,
+residue-degree information and \eqref{eq:R} for one test at $\eta=1$.
+Only the test's pointwise bounds and mass enter the unsmoothing.
+\mcode{Family.SmithInputs} supplies the unrestricted character
+description, the quotient layers and their closure, the rank comparison
+of Example~3.9 and the integer moments \eqref{eq:upstream}. It is
+only needed to remove the rank. Weighted field counts and event
+probabilities are derived in the development.
+
+\paragraph{Matching the data.}
+To see how these hypotheses fit together, take the field sample for
+each cutoff and prescription and one character set per completed
+tuple on $S'$. For \mcode{Sheet.Presentation} use the map from the
+open subgroup of Lemma~\ref{lem:relations} modulo powers to the
+idèle class group modulo powers. Send a functional on the first space
+to its evaluation on the image of $V_{S'}$. That image is exactly
+the kernel of the map, by the valuation argument in the lemma.
+The graph condition simply records the nonzero global functionals
+having a given restriction and satisfying the conductor cutoff.
+For the separate Smith upper count one may retain the alphabet for
+all primes outside $S$, using no marks at $V_0\setminus S$ in the
+support of a Smith character. All its omitted local choices cost
+a fixed factor.
+
+A prime of norm at most $x$ carries one label per nonzero unit
+character. The auxiliary sum for \eqref{eq:R} can include labels
+up to $2x$ to accommodate the smooth test. Only its restriction to
+the required shell is compared with the counting alphabet.
+For \mcode{Letters.BadSet}, the contribution from fixed places in
+the different bound can be put in a constant times $n_F$.
+Indeed at a fixed finite $v$ the group $K_v^\times/K_v^{\times\ell}$
+is finite, so adjoining all these local roots and $\mu_\ell$ bounds
+the local degrees independently of $\Y$. At a moving place the
+ramification is tame. The fixed constants for the lower and upper
+prime bounds can be chosen simultaneously in the fixed and moving
+cases. In fact the density with marks for each target is exactly
+$(\ell-1)/[F:K]$, since each of the $\ell-1$ scalar multiples of
+the Kummer pairing is a bijection to the dual space.
+
+\paragraph{Declaration guide.}
+Within \mcode{Relative}, the file \mcode{Conventions.lean} collects
+the entry points under \mcode{Article}. In this table
+\mcode{Isogeny} stands for \mcode{Cohomology.Descent.Isogeny}
+and \mcode{Evidence} for \mcode{Family.Evidence}.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}p{.40\linewidth}@{\quad}p{.55\linewidth}@{}}
+\hline
+Argument & Selected declarations\\
+\hline
+Restriction and torsion &
+\mcode{Cohomology.remainder_kernel}, \mcode{Article.arithmetic}\\
+Adjoint kernel and full quotient &
+\mcode{Isogeny.characterIso}, \mcode{Article.complete_orders}\\
+Parameters and deleted sums &
+\mcode{Article.scale}, \mcode{Article.intensity}\\
+Idèle lifting and Euler bounds &
+\mcode{Sheet.Presentation.exact_fibre}, \mcode{Euler.two_sided}\\
+Prime sums and smooth exception &
+\mcode{Completion.Classes.sharp}, \mcode{Scale.Range.beat_two}\\
+Field count and configuration &
+\mcode{Comparison.field_count}, \mcode{Article.configuration}\\
+Closed enlargements \eqref{eq:sand1}--\eqref{eq:sand2} &
+\mcode{Evidence.sets}\\
+Stirling and rounding &
+\mcode{Stirling.remainder}, \mcode{Pivot.upper}, \mcode{Pivot.lower}\\
+Windows and inclusive tails &
+\mcode{Article.windows}, \mcode{Evidence.scalar_tails}\\
+Rank input and simultaneous moments &
+\mcode{Evidence.total_rank}, \mcode{Evidence.joint}\\
+Convex duals and limit transfer &
+\mcode{poisson_dual}, \mcode{pseudo_dual}, \mcode{Trial.Limits.principle}\\
+Fixed and moving deviations &
+\raggedright\mcode{Article.fixed}, \mcode{Article.adjusted}, \mcode{Article.rank_removal}\tabularnewline
+Torsors and quotient mean &
+\mcode{Evidence.torsors}, \mcode{Evidence.mean_quotient}\\
+Corollary~\ref{cor:example} &
+\raggedright\mcode{Benchmark.RationalTwo.density}, \mcode{Benchmark.RationalTwo.tail}\tabularnewline
+Mixed moments and zero entries &
+\raggedright\mcode{Orbits.orbit_exponent}, \mcode{Evidence.orbit_moments},
+\mcode{Evidence.trivial_entry}\tabularnewline
+\hline
+\end{tabular}
+\end{center}
+
+For Corollary~\ref{cor:orbit}, \mcode{Orbits.Representation}
+reads the cardinalities of the fixed sets on each torsion module.
+The orbit calculation uses the finite group action and Burnside's
+lemma from Mathlib. \mcode{Evidence.monomials} treats any finite
+list of orders for $b=O(T)$.
+
+The examples identifying particular curves and Galois images are
+interpreted here in the paper. The finite dual in the code uses
+complex multiplicative characters,
+equivalently characters into $\Q/\Z$ by exponentiation. Rate functions
+are represented by their finite sublevels. The empty family of feasible
+witnesses gives infinite cost. Closed and open bounds use arbitrary
+strict slack, including when the probability is zero.
+
+\newcommand{\axref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\texttt{#1}}}
+\newcommand{\hxref}[1]{\href{https://hexagonmath.org/abs/#1}{Hexagon \texttt{#1}}}
+\clearpage
+\begin{thebibliography}{99}
+\linespread{1.03}\small\raggedright
+\setlength{\itemsep}{1.9pt}
+\setlength{\parskip}{0pt}
+\bibitem{BKR} L. Beneish, D. Kundu and A. Ray.
+Rank jumps and growth of Shafarevich--Tate groups for elliptic curves
+in $\Z/p\Z$-extensions. \axref{2107.09166v4}.
+
+\bibitem{DZ} A. Dembo and O. Zeitouni.
+\emph{Large Deviations Techniques and Applications}. Second edition,
+Springer, Section 2.3.
+
+\bibitem{FLN} C. Frei, D. Loughran and R. Newton.
+The Hasse norm principle for abelian extensions.
+\axref{1508.02518v4}.
+
+\bibitem{Genus} C. Frei, D. Loughran and R. Newton.
+Distribution of genus numbers of abelian number fields.
+\axref{2209.10659v2}.
+
+\bibitem{FW} C. Frei and M. Widmer.
+Average bounds for the $\ell$-torsion in class groups of cyclic
+extensions. \axref{1709.09934v1}.
+
+\bibitem{Goel} D. Goel.
+Strong Malle asymptotics hold with power savings for concentrated
+abelian-kernel extensions and critical products.
+\hxref{2612.00875v1}.
+
+\bibitem{GA} C. D. González--Avilés.
+On Tate--Shafarevich groups of abelian varieties.
+\axref{math/9804163v1}.
+
+\bibitem{G1} P. Graham.
+Elliptic curves with large Tate--Shafarevich $2$-torsion over
+quadratic fields of least discriminant. \hxref{2612.00035v1}.
+
+\bibitem{G2} P. Graham.
+The $p$-primary Tate--Shafarevich groups of elliptic curves in
+cyclic extensions and their invariant parts. \hxref{2612.00109v2}.
+
+\bibitem{KP} D. Keliher and S. W. Park.
+Distribution of Selmer ranks in prime cyclic extensions.
+\axref{2607.01126v1}.
+
+\bibitem{KY} M. Kim and M. Yu.
+Growth of Tate--Shafarevich groups under quadratic twists.
+\axref{2612.30264v1}.
+
+\bibitem{KS} P. Koymans and A. Smith.
+Tamagawa ratios and unbounded Selmer moments.
+\axref{2606.31649v1}.
+
+\bibitem{KM} D. Kundu and K. Müller.
+Growth of the Tate--Shafarevich group in split prime
+$\Z_p$-extensions. \axref{2612.31141v1}.
+
+\bibitem{LO} J. C. Lagarias and A. M. Odlyzko.
+Effective versions of the Chebotarev density theorem.
+In \emph{Algebraic Number Fields}, Academic Press (1977), 409--464.
+
+\bibitem{Mill} J. B. Miller.
+Erd\H{o}s--Kac theorems for discriminants of number fields.
+\axref{2606.07480v1}.
+
+\bibitem{Milne} J. S. Milne.
+\emph{Arithmetic Duality Theorems}. Second edition, BookSurge, 2006.
+
+\bibitem{MP} A. Morgan and R. Paterson.
+On $2$-Selmer groups of twists after quadratic extension.
+\axref{2011.04374v2}.
+
+\bibitem{Neuk} J. Neukirch.
+\emph{Algebraic Number Theory}. Springer, 1999, Chapters VI--VII.
+
+\bibitem{P2} OpenAI.
+\emph{Finiteness of Tate--Shafarevich groups of abelian varieties
+over number fields}. December 19, 2026.
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/build/main.tex\#L165-L179}{Theorem 1.1, lines 165--179}.
+Source blob \texttt{3b3f90d44fd6e929c9b0eba93b8d7a18e15f6c52}.
+
+\bibitem{R} OpenAI.
+\emph{The extended Riemann hypothesis for Dedekind zeta functions}.
+December 11, 2026.
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex\#L11501-L11522}{Corollary A.1, lines 11501--11522}.
+Source blob \texttt{d2783a3cb8cda729d9eec750c3a06c4036ba12ce}.
+
+\bibitem{Pham} M. K. Pham.
+Decidability of rational points on abelian torsors and Kummer
+surfaces, and terminating algorithms for Mordell--Weil and
+Tate--Shafarevich groups. \hxref{2612.04924v1}.
+
+\bibitem{PS} B. Poonen and M. Stoll.
+The Cassels--Tate pairing on polarized abelian varieties.
+\emph{Ann. of Math.} 150 (1999), 1109--1149.
+\axref{math/9911267v1}.
+
+\bibitem{Qiu} D. Qiu.
+On quadratic twists of elliptic curves and some applications
+of a refined version of Yu's formula. \axref{1003.4393v3}.
+
+\bibitem{Serre} J.-P. Serre.
+\emph{Local Fields}. Springer, 1979.
+
+\bibitem{GW} A. Smith.
+\href{https://www.asmith-math.org/CRMnotes.pdf}{Galois cohomology
+and the Greenberg--Wiles formula}. CRM minicourse, Theorem 1.8.
+
+\bibitem{S1} A. Smith. The distribution of $\ell^\infty$-Selmer groups
+in degree $\ell$ twist families I. \axref{2207.05674v2}.
+
+\bibitem{S2} A. Smith. The distribution of $\ell^\infty$-Selmer groups
+in degree $\ell$ twist families II. \axref{2207.05143v2}.
+
+\bibitem{Tav} J. Tavernier.
+Abelian number fields with Frobenian conditions. \axref{2407.14341v1}.
+
+\bibitem{VW} T. Vavasour and C. Wuthrich.
+Mordell--Weil groups as Galois modules. \axref{2306.13365v2}.
+
+\bibitem{Wood} M. Matchett Wood.
+On the probabilities of local behaviors in abelian field extensions.
+\axref{0811.3774v1}.
+
+\bibitem{Yu} H. Yu.
+\href{https://koreascience.or.kr/article/JAKO201024934792985.pdf}{On
+Tate--Shafarevich groups over cyclic extensions}.
+\emph{Honam Math. J.} 32 (2010), 45--51.
+\end{thebibliography}
+\end{document}
